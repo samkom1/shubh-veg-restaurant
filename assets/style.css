@@ -22,7 +22,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--sun);outline-offset
 .home .top{position:fixed;left:0;right:0;transition:background .25s,color .25s,border-color .25s}.home .top.clear{background:transparent;border-color:transparent;color:#fff}.home .top.clear .brand{color:#fff}.home .top.clear .btn.line{background:rgba(255,255,255,.94);color:var(--ink);box-shadow:none}
 .menu-b{display:none}
 /* walk in */
-.walk{height:520vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#20302a}
+.walk{height:270vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#20302a}
 .stage>img{position:absolute;left:0;top:0;max-width:none;will-change:transform;transform-origin:0 0}.stage .veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 95% at 0 100%,rgba(8,24,20,.82),rgba(8,24,20,.42) 48%,rgba(8,24,20,0) 78%),linear-gradient(180deg,rgba(8,24,20,.55),rgba(8,24,20,0) 15%)}
 .say{position:absolute;left:clamp(24px,4.5vw,84px);bottom:clamp(36px,7vh,80px);max-width:min(820px,88vw);color:#fff}.say h1{margin-bottom:16px}.say p{font-size:clamp(18px,1.4vw,22px);max-width:56ch}.say .go{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
 .say.b h2{max-width:14ch}.say.b p{margin-top:12px}.say.b{max-width:560px}
