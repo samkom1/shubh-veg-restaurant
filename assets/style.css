@@ -86,3 +86,5 @@ dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:90
 .con>.btn{justify-self:end}.rooms{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}.rooms figure{margin:0}.rooms img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}.rooms figcaption{padding-top:10px;font-size:19px}@media(max-width:700px){.rooms{grid-template-columns:1fr}.con>.btn{justify-self:start}}.k3{grid-template-columns:repeat(3,1fr)}@media(max-width:1000px){.k3{grid-template-columns:minmax(0,1fr)}.k3>*{padding-left:0!important;border-left:0!important}.k3>*+*{border-top:1px solid var(--line)}}
 
 .btn[hidden]{display:none}
+/* fingers: links and small buttons are easier to hit on phones and tablets */
+@media(max-width:1000px){.app{grid-template-rows:auto 1fr}footer a,.top .brand{display:inline-block;padding:9px 0}footer nav{gap:4px 22px}summary{padding:9px 0}a.link{padding:9px 0}}
