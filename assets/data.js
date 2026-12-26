@@ -3,7 +3,7 @@
    so the totals on all pages agree. The same day always gives the same bills. */
 (function () {
   'use strict';
-  const DAYS = 70, OPEN = 7 * 60, CLOSE = 22 * 60, NOW = 20 * 60 + 30, FAIL_AT = 17 * 60 + 10;   // the demo clock always stands at 8:30 PM
+  const DAYS = 70, OPEN = 7 * 60, CLOSE = 22 * 60, NOW = 20 * 60 + 30;   // the demo clock always stands at 8:30 PM
   const BRANCHES = [
     { id: 0, name: 'Garden Court', seats: 50, base: 142 },
     { id: 1, name: 'Temple Street', seats: 38, base: 112 },
@@ -33,7 +33,7 @@
     ['milk', 'Milk', 'litres', 'Supplier D', 6.1], ['coffee', 'Coffee powder', 'kg', 'Supplier E', 4.3], ['leaf', 'Banana leaves', 'pieces', 'Supplier B', 7.4], ['icecream', 'Ice cream', 'kg', 'Supplier D', 9]
   ].map(([id, name, unit, supplier, days]) => ({ id, name, unit, supplier, days }));      // days: how long the last count would last
   const REORDER_DAYS = 2, COUNTED = -3;                                                    // last count: closing time three days ago
-  const PAY = ['UPI', 'Card', 'Cash', 'Online platform'], CHANNEL = ['Eating in', 'Takeaway', 'Online order'];
+  const PAY = ['UPI', 'Card', 'Cash', 'On delivery'], CHANNEL = ['Eating in', 'Takeaway', 'Delivery'];
 
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const pick = (r, list) => { let sum = 0; for (const x of list) sum += x; let v = r() * sum; for (let i = 0; i < list.length; i++) if ((v -= list[i]) < 0) return i; return list.length - 1; };
@@ -70,9 +70,10 @@
   const span = range => ({ today: [0, 0, -7, -7], yesterday: [-1, -1, -8, -8], week: [-7, -1, -14, -8], month: [-30, -1, -60, -31] })[range];
   const fmtDay = (d, long) => dateOf(d).toLocaleDateString('en-IN', long ? { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });
 
-  /** Bills that have really arrived. A broken connection holds back everything after ten past five today. */
+  /** All bills of the chosen days and outlet, with the ones made, paid or cancelled on the billing page. extra: new bills, fix: what changed on a bill. */
   function arrived(o, d0, d1, until) {
-    const f = o.fail || {}; return bills.filter(x => x.d >= d0 && x.d <= d1 && (o.branch === 'all' || x.b === +o.branch) && !(until && x.d === d1 && x.m > until) && !(x.d === 0 && x.m > FAIL_AT && (f.pos || f.online && x.channel === 2)));
+    const F = o.fix || {}, all = d1 >= 0 && ((o.extra || []).length || Object.keys(F).length) ? bills.concat(o.extra || []).map(x => F[x.id] ? { ...x, ...F[x.id] } : x) : bills;
+    return all.filter(x => x.d >= d0 && x.d <= d1 && (o.branch === 'all' || x.b === +o.branch) && !(until && x.d === d1 && x.m > until));
   }
   function sums(list) {
     const s = { net: 0, orders: 0, disc: 0, refunds: 0, refundCount: 0, voids: 0, voidValue: 0, open: 0, openValue: 0, tax: 0, gross: 0, pay: [0, 0, 0, 0], channel: [0, 0, 0], items: MENU.map(() => 0), itemNet: MENU.map(() => 0), hours: Array(15).fill(0), hourOrders: Array(15).fill(0), serve: 0, served: 0, guests: new Map(), bills: list };
@@ -87,9 +88,8 @@
   }
   /** Everything for the chosen dates and branch, next to the period before it. */
   function view(o) {
-    const [a, b, c, e] = span(o.range), isToday = o.range === 'today', f = o.fail || {}, cut = isToday ? (f.pos ? FAIL_AT : NOW) : 0;
+    const [a, b, c, e] = span(o.range), isToday = o.range === 'today', cut = isToday ? NOW : 0;
     const now = sums(arrived(o, a, b)), before = sums(arrived(o, c, e, cut));
-    if (isToday && f.kds) { const l = now.bills.filter(x => x.m <= FAIL_AT && x.serve !== null && (x.state === 'closed' || x.state === 'refund')); now.time = l.length ? l.reduce((t, x) => t + x.serve, 0) / l.length : null; now.partTime = true; }
     const label = a === b ? fmtDay(a, true) : `${fmtDay(a)} to ${fmtDay(b, true)}`, against = c === e ? `${fmtDay(c, true)}${isToday ? ', until the same time' : ''}` : `${fmtDay(c)} to ${fmtDay(e, true)}`;
     return { now, before, label, against, days: [a, b], daysBefore: [c, e] };
   }
@@ -103,5 +103,5 @@
       return STOCK.map((g, i) => { const daily = use(week, g.id) / 7, typed = (o.counts || {})[`${br.id}:${g.id}`], twist = [0, .9, -.5][br.id] * (i % 3 === 0 ? 1 : .4), start = typed ? typed.value : daily * (g.days + twist), used = typed ? 0 : use(since, g.id), left = Math.max(0, start - used); return { ...g, branch: br, daily, start, used, left, daysLeft: daily ? left / daily : 99, typed: !!typed }; }); });
     return STOCK.map((g, i) => { const rows = per.map(p => p[i]), worst = rows.reduce((x, y) => y.daysLeft < x.daysLeft ? y : x), sum = k => rows.reduce((t, x) => t + x[k], 0); return { ...g, start: sum('start'), used: sum('used'), left: sum('left'), daily: sum('daily'), daysLeft: worst.daysLeft, worst, rows, low: worst.daysLeft < REORDER_DAYS, reorder: sum('daily') * REORDER_DAYS, typed: rows.every(x => x.typed) }; });
   }
-  window.VEG = { BRANCHES, MENU, STOCK, PAY, CHANNEL, RANGES, REORDER_DAYS, COUNTED, NOW, FAIL_AT, bills, sums, arrived, view, series, stock, span, fmtDay, dateOf };
+  window.VEG = { BRANCHES, MENU, STOCK, PAY, CHANNEL, RANGES, REORDER_DAYS, COUNTED, NOW, bills, sums, arrived, view, series, stock, span, fmtDay, dateOf };
 })();

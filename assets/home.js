@@ -1,5 +1,5 @@
 /* Home: walk from the courtyard through the doors into the hall, then see the same rooms as the owner. */
-(function(){'use strict';const A=window.APP,{V,$,$$,rs,nf,min,metrics,top,answer,onScreen,columns,hour,hbars}=A,o={range:'today',branch:0,fail:{},counts:{}},v=V.view(o),M=metrics(v,o),n=v.now,T=top(n);
+(function(){'use strict';const A=window.APP,{V,$,$$,rs,nf,min,metrics,top,answer,onScreen,columns,hour,hbars}=A,o={range:'today',branch:0,counts:{}},v=V.view(o),M=metrics(v,o),n=v.now,T=top(n);
 const D={x:1192,y:598,w:187,h:307},IW=1920,IH=1084,walk=$('.walk'),ext=$('#ext'),hall=$('#hall'),q=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a))),e=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 const SP=[['counter',1690,560,'Sales today',M.net.value,'net'],['kitchen',1190,425,'Average service time',M.time.value,'time'],['table',1100,655,'Best seller today',M.best.value,'best'],['garden',300,455,'Open bills',M.open.value,'open']],stage=$('.stage');let owner=null,last=-1;
 for(const s of SP){const b=document.createElement('button');b.className='spot';b.hidden=true;b.dataset.m=s[5];b.dataset.one='';b.innerHTML=`<small>${s[3]}</small><b class="num">${s[4]}</b>`;stage.append(b);s.el=b}

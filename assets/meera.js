@@ -1,5 +1,5 @@
 /* Meera in the seamless walk. at: moment of the walk (picture of 960), lines: [from, to, words] in seconds of the film. Films: assets/walk/meera/<set>-<n>.mp4, made with "3d tour/meera films/fit_meera.py". */
-(function(){'use strict';const A=window.APP,{V,rs,metrics,columns,hour}=A,o={range:'today',branch:0,fail:{},counts:{}},v=V.view(o),M=metrics(v,o),n=v.now,last5=n.bills.filter(b=>b.state==='closed').slice(-5).reverse();
+(function(){'use strict';const A=window.APP,{V,rs,metrics,columns,hour}=A,o={range:'today',branch:0,counts:{}},v=V.view(o),M=metrics(v,o),n=v.now,last5=n.bills.filter(b=>b.state==='closed').slice(-5).reverse();
 window.MEERA={sets:{owner:[
 {n:1,at:100/959,lines:[[1.9,3.4,'Oh, you’re here!'],[8.8,11.2,'Today, you’re not a guest.'],[12.7,14.6,'You’re the owner.'],[17.4,20.3,'Every room here has something to tell you.'],[21,22.8,'Shall we go in?']]},
 {n:2,at:250/959,screen:'pos',lines:[[6,7.9,'Can you keep a secret?'],[10.2,12.9,'You don’t have to wait until closing time.'],[13.6,16.8,'Every bill that closes is already here.'],[17.3,20,'What sells... what doesn’t...'],[21,24.6,'And if a bill looks odd, you’ll be the first to see it.']]},
