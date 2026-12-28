@@ -68,7 +68,7 @@ const e=talk?talk.ask&&mv.currentTime>=talk.ask:at>.998&&heard.has(5);if(ends.hi
 /* the visitor stands still: the full picture from the render is laid over the film */
 function settle(n){const i=Math.round(at*(N-1));if(board||(light&&!v.seeking)||moving||auto||sharp===i||n-rest<220)return;sharp=i;const m=new Image;m.src=`assets/walk/l/w${String(i).padStart(4,'0')}.webp${web?'?'+V:''}`;m.decode().then(()=>{if(sharp===i&&!moving&&!auto){still.src=m.src;still.style.transition='opacity .25s';still.decode().then(()=>{if(sharp===i&&!moving&&!auto)still.style.opacity=1})}}).catch(()=>{})}
 function tick(n){if(!v.isConnected){mv.pause();return}if(from!==null){to(from);at=goal();from=null}const dt=Math.min(.05,(n-last)/1000||0);last=n;const old=at;
-if(auto){if(!v.seeking)at=Math.max(at,place());to(at);const f=due();if(f&&v.currentTime*FPS>=frame(f.at)-.5)arrive(f);else if(slow&&n-slow>1500&&kind!=='low'&&!board&&web)change('low')}
+if(auto){/* asked before the step: a hiccup of the browser at this moment must not carry the visitor past her */const f=due();if(!v.seeking)at=Math.max(at,place());to(at);if(f&&v.currentTime*FPS>=frame(f.at)-.5)arrive(f);else if(slow&&n-slow>1500&&kind!=='low'&&!board&&web)change('low')}
 else{const g=Math.round(goal()*(N-1))/(N-1);at+=(g-at)*(calm?1:1-Math.exp(-dt*9));if(Math.abs(g-at)<.02/N)at=g;const j=frame(at);if(j!==shown&&!v.seeking&&v.readyState>0){shown=j;v.currentTime=time(at)}}
 if(auto)shown=-1;const was=moving;moving=at!==old||auto;if(moving){rest=n;if(sharp>=0){sharp=-1;still.style.transition='none';still.style.opacity=0}}
 if($('#wait')&&(v.readyState>1&&!v.seeking||n>1800))$('#wait').remove();wait_(n);if(!busy&&!fetched&&v.readyState>3)gather();if(at!==old||room<0)label();settle(n);meera(n);
